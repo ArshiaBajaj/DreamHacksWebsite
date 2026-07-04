@@ -7,13 +7,72 @@ html {
 }
 
 body {
-  background-color: #0b1329;
-  color: #e8edf5;
+  background-color: #0a1a2e;
+  color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(58, 134, 255, 0.35);
+  background-color: rgba(212, 168, 83, 0.4);
   color: #ffffff;
+}
+
+@layer utilities {
+  .text-shadow-hero {
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .inset-frame {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+    border-radius: 1.25rem;
+  }
+
+  .chest-glow {
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.35))
+      drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+  }
+
+  .prize-rays {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(255, 215, 0, 0.15) 20deg,
+      transparent 40deg,
+      rgba(255, 215, 0, 0.1) 60deg,
+      transparent 80deg,
+      rgba(255, 215, 0, 0.15) 100deg,
+      transparent 120deg,
+      rgba(255, 215, 0, 0.1) 140deg,
+      transparent 160deg,
+      rgba(255, 215, 0, 0.15) 180deg,
+      transparent 200deg,
+      rgba(255, 215, 0, 0.1) 220deg,
+      transparent 240deg,
+      rgba(255, 215, 0, 0.15) 260deg,
+      transparent 280deg,
+      rgba(255, 215, 0, 0.1) 300deg,
+      transparent 320deg,
+      rgba(255, 215, 0, 0.15) 340deg,
+      transparent 360deg
+    );
+  }
+
+  .gem-shimmer {
+    animation: gem-shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes gem-shimmer {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .coin-float {
+    animation: coin-float 3s ease-in-out infinite;
+  }
+
+  @keyframes coin-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
 }

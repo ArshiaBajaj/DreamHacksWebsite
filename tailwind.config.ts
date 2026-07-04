@@ -9,44 +9,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ocean: "#0B1329",
-        slate: "#1C2541",
-        accent: {
-          blue: "#3A86FF",
-          gold: "#FFD166",
-          coral: "#EF476F",
-          emerald: "#2EC4B6",
+        ocean: "#0a1a2e",
+        gold: {
+          DEFAULT: "#D4A853",
+          light: "#E8C97A",
+          dark: "#B8923F",
         },
+        turquoise: {
+          DEFAULT: "#2EC4B6",
+          deep: "#1A8A7F",
+        },
+        sand: "#F5E6C8",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        luxury: "0.25em",
+        wide: "0.15em",
       },
       animation: {
-        "gradient-shift": "gradient-shift 12s ease infinite",
         "float-slow": "float 8s ease-in-out infinite",
-        "float-medium": "float 6s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 4s ease-in-out infinite",
-        "drift-up": "drift-up 15s linear infinite",
+        "float-chest": "float-chest 6s ease-in-out infinite",
+        "spin-slow": "spin 20s linear infinite",
       },
       keyframes: {
-        "gradient-shift": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
+          "50%": { transform: "translateY(-12px)" },
         },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.8" },
-        },
-        "drift-up": {
-          "0%": { transform: "translateY(100vh) scale(0)", opacity: "0" },
-          "10%": { opacity: "1" },
-          "90%": { opacity: "1" },
-          "100%": { transform: "translateY(-10vh) scale(1)", opacity: "0" },
+        "float-chest": {
+          "0%, 100%": { transform: "translateY(0px) rotate(-2deg)" },
+          "50%": { transform: "translateY(-8px) rotate(2deg)" },
         },
       },
     },

@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Syne } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "DreamGT | GT Oasis — A Futuristic Island Expedition",
+  title: "DreamHacks | Island Hackathon — Late August 2026",
   description:
-    "Embark on an island expedition where innovation, creativity, and technology converge to uncover tomorrow's greatest ideas.",
+    "DreamHacks is a Georgia Tech island hackathon hosted in late August. Registration opens soon — build, innovate, and claim your treasure.",
 };
 
 export default function RootLayout({
@@ -25,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${syne.variable}`}>
+    <html lang="en" className={montserrat.variable}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
