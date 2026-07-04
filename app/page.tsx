@@ -133,83 +133,21 @@ const fadeUp = {
 
 /* ─── Brand & Illustrations ───────────────────────────────────── */
 
-const DELTA_NAVY = "#003366";
-const DELTA_RED = "#C8102E";
-const GT_GOLD = "#B3A369";
+const RC_NAVY = "#00205B";
+const RC_BLUE = "#003087";
+const RC_GOLD = "#B9975B";
+const RC_CYAN = "#00A9CE";
 
-function GTLogo({ size = 48, className }: { size?: number; className?: string }) {
+function DreamHacksLogo({ width = 120, className }: { width?: number; className?: string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      className={className}
-      aria-label="Georgia Tech"
-    >
-      <circle cx="40" cy="40" r="38" stroke="#8B6914" strokeWidth="2" fill="none" opacity="0.6" />
-      <circle cx="40" cy="40" r="34" stroke={GT_GOLD} strokeWidth="1.5" strokeDasharray="4 3" fill="none" opacity="0.5" />
-      <text
-        x="40"
-        y="50"
-        textAnchor="middle"
-        fontSize="28"
-        fontWeight="bold"
-        fontFamily="Georgia, serif"
-        fill={GT_GOLD}
-        stroke={DELTA_NAVY}
-        strokeWidth="1.5"
-        paintOrder="stroke"
-      >
-        GT
-      </text>
-    </svg>
-  );
-}
-
-function IslandBee({ size = 40, className }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size * 1.1}
-      viewBox="0 0 60 66"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Captain hat */}
-      <path d="M18 14 L30 8 L42 14 L40 18 L20 18 Z" fill={DELTA_NAVY} stroke="#001a33" strokeWidth="0.5" />
-      <ellipse cx="30" cy="14" rx="14" ry="3" fill={DELTA_NAVY} />
-      <rect x="26" y="10" width="8" height="5" rx="1" fill="#C8102E" />
-      {/* Wings */}
-      <ellipse cx="18" cy="30" rx="10" ry="6" fill="white" opacity="0.85" stroke="#ccc" strokeWidth="0.5" transform="rotate(-20 18 30)" />
-      <ellipse cx="42" cy="30" rx="10" ry="6" fill="white" opacity="0.85" stroke="#ccc" strokeWidth="0.5" transform="rotate(20 42 30)" />
-      {/* Head */}
-      <ellipse cx="30" cy="26" rx="12" ry="10" fill="#F5D04A" stroke="#1a1a1a" strokeWidth="1" />
-      {/* Eyes */}
-      <ellipse cx="25" cy="25" rx="3" ry="3.5" fill="#1a1a1a" />
-      <ellipse cx="35" cy="25" rx="3" ry="3.5" fill="#1a1a1a" />
-      <circle cx="26" cy="24" r="1" fill="white" />
-      <circle cx="36" cy="24" r="1" fill="white" />
-      {/* Smile */}
-      <path d="M24 30 Q30 34 36 30" stroke="#1a1a1a" strokeWidth="1" fill="none" strokeLinecap="round" />
-      {/* Antennae */}
-      <path d="M24 16 Q20 8 16 6" stroke="#1a1a1a" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      <path d="M36 16 Q40 8 44 6" stroke="#1a1a1a" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      <circle cx="16" cy="6" r="2" fill="#1a1a1a" />
-      <circle cx="44" cy="6" r="2" fill="#1a1a1a" />
-      {/* Body stripes */}
-      <ellipse cx="30" cy="40" rx="10" ry="8" fill="#1a1a1a" />
-      <rect x="20" y="36" width="20" height="4" fill="#F5D04A" />
-      <ellipse cx="30" cy="50" rx="8" ry="7" fill="#1a1a1a" />
-      <rect x="22" y="47" width="16" height="3.5" fill="#F5D04A" />
-      <ellipse cx="30" cy="58" rx="5" ry="4" fill="#F5D04A" stroke="#1a1a1a" strokeWidth="0.5" />
-      {/* Flower lei */}
-      <circle cx="20" cy="38" r="2.5" fill="#E91E8C" />
-      <circle cx="40" cy="38" r="2.5" fill="#FF6B35" />
-      <circle cx="18" cy="44" r="2" fill="#FFD700" />
-      <circle cx="42" cy="44" r="2" fill="#4CAF50" />
-    </svg>
+    <Image
+      src="/dreamhacks-logo.png"
+      alt="DreamHacks"
+      width={width}
+      height={Math.round(width * 0.67)}
+      className={`h-auto object-contain ${className ?? ""}`}
+      style={{ width }}
+    />
   );
 }
 
@@ -222,7 +160,7 @@ function SailingShip({ className }: { className?: string }) {
       {/* Hull */}
       <path
         d="M30 75 Q100 95 170 75 L165 68 Q100 82 35 68 Z"
-        fill={DELTA_NAVY}
+        fill={RC_NAVY}
         stroke="#001a33"
         strokeWidth="1"
       />
@@ -257,7 +195,7 @@ function SailingShip({ className }: { className?: string }) {
 
       <path d="M100 20 L100 58 L136 58 L136 20 Z" fill="#F5D04A" stroke="#C9921A" strokeWidth="0.5" />
       {/* GT on main sail */}
-      <text x="118" y="44" textAnchor="middle" fontSize="14" fontWeight="bold" fontFamily="Georgia, serif" fill={DELTA_NAVY} opacity="0.7">GT</text>
+      <text x="118" y="44" textAnchor="middle" fontSize="14" fontWeight="bold" fontFamily="Georgia, serif" fill={RC_NAVY} opacity="0.7">GT</text>
       <line x1="108" y1="24" x2="108" y2="56" stroke="#E8B923" strokeWidth="0.3" opacity="0.5" />
       <line x1="118" y1="24" x2="118" y2="56" stroke="#E8B923" strokeWidth="0.3" opacity="0.5" />
       <line x1="128" y1="24" x2="128" y2="56" stroke="#E8B923" strokeWidth="0.3" opacity="0.5" />
@@ -273,31 +211,23 @@ function SailingShip({ className }: { className?: string }) {
       <line x1="99" y1="20" x2="163" y2="34" stroke="#333" strokeWidth="0.4" opacity="0.5" />
 
       {/* Flags */}
-      <path d="M99 18 L99 12 L108 15 Z" fill={DELTA_RED} />
-      <path d="M63 28 L63 22 L70 25 Z" fill="#87CEEB" stroke={DELTA_RED} strokeWidth="0.3" />
+      <path d="M99 18 L99 12 L108 15 Z" fill={RC_CYAN} />
+      <path d="M63 28 L63 22 L70 25 Z" fill="#87CEEB" stroke={RC_GOLD} strokeWidth="0.3" />
       <path d="M139 32 L139 26 L146 29 Z" fill="#F5D04A" stroke="#1a1a1a" strokeWidth="0.3" />
 
       {/* Anchor */}
       <path d="M32 72 L32 78 M28 76 L36 76 M30 78 Q32 82 34 78" stroke="#8A9BA8" strokeWidth="1" fill="none" strokeLinecap="round" />
-
-      {/* Island bee on deck */}
-      <g transform="translate(82, 48) scale(0.35)">
-        <ellipse cx="30" cy="26" rx="10" ry="8" fill="#F5D04A" stroke="#1a1a1a" strokeWidth="0.8" />
-        <ellipse cx="30" cy="42" rx="8" ry="6" fill="#1a1a1a" />
-        <rect x="22" y="39" width="16" height="3" fill="#F5D04A" />
-        <ellipse cx="15" cy="28" rx="8" ry="4" fill="white" opacity="0.8" transform="rotate(-15 15 28)" />
-        <ellipse cx="45" cy="28" rx="8" ry="4" fill="white" opacity="0.8" transform="rotate(15 45 28)" />
-      </g>
     </svg>
   );
 }
 
-function DeltaTriangle({ className }: { className?: string }) {
+function RoyalCrown({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 20" className={className} aria-hidden="true">
-      <path d="M2 18 L12 2 L22 18 Z" fill={DELTA_RED} />
-      <path d="M6 16 L12 6 L18 16 Z" fill="white" />
-      <path d="M9 14 L12 9 L15 14 Z" fill={DELTA_RED} />
+      <path d="M1 16h22v3H1v-3zm2-7l3 3.5 4.5-6.5 4.5 6.5L18 9l2 7H3l2-7z" fill={RC_GOLD} />
+      <circle cx="5" cy="8" r="1.2" fill={RC_GOLD} />
+      <circle cx="12" cy="5" r="1.2" fill={RC_GOLD} />
+      <circle cx="19" cy="8" r="1.2" fill={RC_GOLD} />
     </svg>
   );
 }
@@ -333,7 +263,7 @@ function VoyageIntro({ onComplete }: { onComplete: () => void }) {
           key={i}
           className="absolute bottom-0 left-0 right-0 h-24 md:h-32"
           style={{
-            background: `linear-gradient(180deg, transparent, ${DELTA_NAVY}${40 + i * 20})`,
+            background: `linear-gradient(180deg, transparent, ${RC_NAVY}${40 + i * 20})`,
             borderRadius: "50% 50% 0 0",
           }}
           animate={{ x: [0, 30, 0] }}
@@ -344,8 +274,8 @@ function VoyageIntro({ onComplete }: { onComplete: () => void }) {
       {/* Origin & destination */}
       <div className="absolute bottom-[32%] left-[5%] text-center z-10">
         <p className="text-[10px] uppercase tracking-widest text-white/60 mb-1">Depart</p>
-        <p className="text-xl font-bold text-white">ISLD</p>
-        <p className="text-[10px] text-white/70">Dream Island</p>
+        <p className="text-xl font-bold text-white">NERVA</p>
+        <p className="text-[10px] text-white/70">Isla Nereva</p>
       </div>
       <div className="absolute bottom-[32%] right-[5%] text-center z-10">
         <p className="text-[10px] uppercase tracking-widest text-white/60 mb-1">Arrive</p>
@@ -387,17 +317,16 @@ function VoyageIntro({ onComplete }: { onComplete: () => void }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.6 }}
-        className="relative z-30 text-center px-6"
+        className="relative z-30 flex flex-col items-center justify-center text-center px-6 w-full max-w-xl"
       >
-        <div className="flex items-center justify-center gap-3 mb-3">
-          <GTLogo size={36} />
-          <IslandBee size={32} />
-        </div>
+        <DreamHacksLogo width={280} className="mb-8 mx-auto" />
         <p className="text-xs uppercase tracking-luxury text-white/70 mb-2">Now Embarking</p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white uppercase tracking-wide mb-2">
+        <h2 className="text-2xl md:text-4xl font-bold text-white uppercase tracking-wide mb-2">
           DreamHacks
         </h2>
-        <p className="text-sm text-white/80">Setting sail for Georgia Tech...</p>
+        <p className="text-sm md:text-base text-white/80">
+          Setting sail from Isla Nereva to Georgia Tech...
+        </p>
       </motion.div>
 
       <motion.div
@@ -419,82 +348,93 @@ function BoardingPass() {
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="w-full max-w-4xl mx-auto"
     >
-      <div className="flex flex-col md:flex-row rounded-lg overflow-hidden shadow-2xl border border-gray-200">
+      <div className="flex flex-col md:flex-row rounded-xl overflow-hidden shadow-2xl border border-[#00A9CE]/30">
         {/* Main ticket */}
         <div className="flex-1 bg-white">
-          {/* Delta red header bar */}
+          {/* Royal Caribbean header */}
           <div
-            className="flex items-center justify-between px-5 py-2.5"
-            style={{ background: DELTA_RED }}
+            className="flex items-center justify-between px-5 py-3"
+            style={{
+              background: `linear-gradient(135deg, ${RC_NAVY} 0%, ${RC_BLUE} 60%, ${RC_CYAN} 100%)`,
+            }}
           >
-            <div className="flex items-center gap-2">
-              <DeltaTriangle className="w-5 h-4" />
-              <span className="text-white text-xs font-bold uppercase tracking-widest">
-                DreamHacks Voyage
-              </span>
+            <div className="flex items-center gap-2.5">
+              <RoyalCrown className="w-6 h-5" />
+              <div>
+                <span className="text-white text-xs font-bold uppercase tracking-widest block leading-tight">
+                  Royal Caribbean
+                </span>
+                <span className="text-white/70 text-[9px] uppercase tracking-wider">
+                  DreamHacks Cruise
+                </span>
+              </div>
             </div>
-            <span className="text-white/80 text-[10px] uppercase tracking-wider">
-              Boarding Pass
+            <span className="text-white/90 text-[10px] uppercase tracking-wider font-medium">
+              Cruise Ticket
             </span>
           </div>
 
           <div className="p-6 md:p-8">
-            {/* FROM / TO */}
             <div className="flex items-start justify-between gap-3 mb-5">
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">From</p>
-                <p className="text-3xl md:text-4xl font-bold tracking-tight" style={{ color: DELTA_NAVY }}>
-                  ISLD
+                <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Port of Departure</p>
+                <p className="text-3xl md:text-4xl font-bold tracking-tight" style={{ color: RC_NAVY }}>
+                  NERVA
                 </p>
-                <p className="text-xs text-gray-500 mt-0.5">Dream Island</p>
+                <p className="text-xs font-medium mt-0.5" style={{ color: RC_CYAN }}>
+                  Isla Nereva
+                </p>
                 <p className="text-[11px] text-gray-400 mt-2">Late August 2026</p>
-                <p className="text-[11px] text-gray-400">Departs: TBD</p>
+                <p className="text-[11px] text-gray-400">Embarkation: TBD</p>
               </div>
 
               <div className="flex flex-col items-center pt-3 px-2">
-                <div className="w-20 h-14 flex items-center justify-center">
+                <div className="w-24 h-16 flex items-center justify-center">
                   <SailingShip className="w-full h-full" />
                 </div>
                 <div className="flex items-center gap-1 mt-1">
-                  <div className="w-6 h-px bg-gray-300" />
-                  <Anchor size={10} style={{ color: DELTA_NAVY }} />
-                  <div className="w-6 h-px bg-gray-300" />
+                  <div className="w-6 h-px" style={{ background: RC_CYAN }} />
+                  <Anchor size={10} style={{ color: RC_GOLD }} />
+                  <div className="w-6 h-px" style={{ background: RC_CYAN }} />
                 </div>
-                <p className="text-[9px] uppercase tracking-widest text-gray-400 mt-1">DH 2026</p>
+                <p className="text-[9px] uppercase tracking-widest mt-1" style={{ color: RC_BLUE }}>
+                  DH 2026
+                </p>
               </div>
 
               <div className="text-right">
-                <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">To</p>
-                <p className="text-3xl md:text-4xl font-bold tracking-tight" style={{ color: DELTA_NAVY }}>
+                <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Port of Arrival</p>
+                <p className="text-3xl md:text-4xl font-bold tracking-tight" style={{ color: RC_NAVY }}>
                   ATL
                 </p>
                 <p className="text-xs text-gray-500 mt-0.5">Georgia Tech</p>
                 <p className="text-[11px] text-gray-400 mt-2">Late August 2026</p>
-                <p className="text-[11px] text-gray-400">Arrives: Innovation</p>
+                <p className="text-[11px] text-gray-400">Destination: Innovation</p>
               </div>
             </div>
 
-            <div className="h-px bg-gray-200 mb-5" />
+            <div className="h-px mb-5" style={{ background: `linear-gradient(90deg, transparent, ${RC_GOLD}, transparent)` }} />
 
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
-              Whether you&apos;re a first-time hacker or a seasoned builder, DreamHacks offers
-              mentorship, workshops, amazing prizes including{" "}
-              <span className="font-semibold" style={{ color: DELTA_RED }}>MacBook Neos</span>, and
-              the chance to turn your wildest ideas into reality alongside talented co-explorers.
+              Welcome aboard the DreamHacks voyage from{" "}
+              <span className="font-semibold" style={{ color: RC_CYAN }}>Isla Nereva</span> to
+              Georgia Tech. Enjoy mentorship, workshops, amazing prizes including{" "}
+              <span className="font-semibold" style={{ color: RC_GOLD }}>MacBook Neos</span>, and the
+              chance to build something extraordinary with fellow explorers.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
-                { label: "Passenger", value: "You!" },
-                { label: "Voyage", value: "DH 2026" },
-                { label: "Cabin", value: "TBD" },
-                { label: "Pier", value: "ISLAND" },
+                { label: "Guest", value: "You!" },
+                { label: "Ship", value: "DH 2026" },
+                { label: "Stateroom", value: "TBD" },
+                { label: "Deck", value: "ISLAND" },
               ].map((item) => (
                 <div key={item.label}>
                   <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-0.5">
                     {item.label}
                   </p>
-                  <p className="text-sm font-semibold" style={{ color: DELTA_NAVY }}>
+                  <p className="text-sm font-semibold" style={{ color: RC_NAVY }}>
                     {item.value}
                   </p>
                 </div>
@@ -504,54 +444,58 @@ function BoardingPass() {
         </div>
 
         {/* Perforated divider */}
-        <div className="hidden md:flex flex-col items-center justify-center w-5 relative bg-gray-100">
+        <div className="hidden md:flex flex-col items-center justify-center w-5 relative bg-[#f0f7fa]">
           <div className="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-black/20" />
           <div
             className="flex-1 w-px my-3"
             style={{
-              backgroundImage: `repeating-linear-gradient(180deg, ${DELTA_RED} 0, ${DELTA_RED} 5px, transparent 5px, transparent 10px)`,
+              backgroundImage: `repeating-linear-gradient(180deg, ${RC_CYAN} 0, ${RC_CYAN} 5px, transparent 5px, transparent 10px)`,
             }}
           />
           <div className="absolute -left-2.5 bottom-0 w-5 h-5 rounded-full bg-black/20" />
         </div>
 
         {/* Stub */}
-        <div className="md:w-48 bg-gray-50 p-5 flex flex-col justify-between border-t md:border-t-0 border-gray-200">
+        <div
+          className="md:w-48 p-5 flex flex-col justify-between border-t md:border-t-0"
+          style={{ background: `linear-gradient(180deg, #f8fbfd 0%, #e8f4f8 100%)` }}
+        >
           <div>
             <div className="flex items-center justify-between mb-4">
-              <DeltaTriangle className="w-4 h-3" />
-              <p className="text-[9px] font-bold uppercase tracking-widest text-gray-400">
-                Boarding Pass
+              <RoyalCrown className="w-5 h-4" />
+              <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: RC_BLUE }}>
+                Cruise Ticket
               </p>
             </div>
             <div className="space-y-2 text-[11px]">
               <div>
                 <p className="text-gray-400 uppercase tracking-wider text-[9px]">From</p>
-                <p className="font-bold" style={{ color: DELTA_NAVY }}>ISLD</p>
+                <p className="font-bold" style={{ color: RC_NAVY }}>NERVA</p>
+                <p className="text-[10px]" style={{ color: RC_CYAN }}>Isla Nereva</p>
               </div>
               <div>
                 <p className="text-gray-400 uppercase tracking-wider text-[9px]">To</p>
-                <p className="font-bold" style={{ color: DELTA_NAVY }}>ATL</p>
+                <p className="font-bold" style={{ color: RC_NAVY }}>ATL</p>
+                <p className="text-[10px] text-gray-500">Georgia Tech</p>
               </div>
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-dashed border-gray-300">
-            <div className="flex items-center justify-center gap-2 mb-3">
-              <GTLogo size={28} />
-              <IslandBee size={24} />
-            </div>
-            {/* Barcode */}
+          <div className="mt-5 pt-4 border-t border-dashed" style={{ borderColor: `${RC_CYAN}50` }}>
+            <DreamHacksLogo width={90} className="mb-3 mx-auto" />
             <div className="flex items-end justify-center gap-[2px] h-10 mb-2">
               {[3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 3, 1, 2, 4, 1, 3, 2, 1].map((w, i) => (
                 <div
                   key={i}
-                  className="bg-gray-800"
-                  style={{ width: w, height: `${60 + (i % 3) * 15}%` }}
+                  style={{
+                    width: w,
+                    height: `${60 + (i % 3) * 15}%`,
+                    background: RC_NAVY,
+                  }}
                 />
               ))}
             </div>
-            <p className="text-[9px] text-center text-gray-400 uppercase tracking-wider">
+            <p className="text-[9px] text-center uppercase tracking-wider" style={{ color: RC_BLUE }}>
               Registration Opens Later
             </p>
           </div>
@@ -767,52 +711,16 @@ function TreasureChestIllustration({ open = false }: { open?: boolean }) {
   );
 }
 
-function MacBookNeoMockup() {
-  const wallpaperBars = [
-    "from-pink-400 to-rose-500",
-    "from-fuchsia-400 to-pink-500",
-    "from-violet-400 to-purple-500",
-    "from-cyan-300 to-blue-400",
-    "from-pink-300 to-fuchsia-400",
-  ];
-
+function MacBookNeoPrize() {
   return (
-    <div className="relative mx-auto w-56 md:w-72">
-      {/* Glow behind laptop */}
-      <div className="absolute inset-0 -m-8 rounded-full bg-[#d4e157]/30 blur-3xl" />
-
-      {/* Screen lid */}
-      <div className="relative rounded-t-xl md:rounded-t-2xl p-[3px] md:p-1 bg-gradient-to-b from-[#c8d84a] to-[#b0c040] shadow-2xl">
-        <div className="rounded-t-lg md:rounded-t-xl overflow-hidden bg-black aspect-[16/10] relative">
-          {/* Notch */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-14 md:w-20 h-2.5 md:h-3.5 bg-black rounded-b-lg z-10" />
-
-          {/* Wallpaper */}
-          <div className="absolute inset-0 bg-[#fce4f0] flex items-end justify-center gap-1.5 md:gap-2 px-3 pb-2">
-            {wallpaperBars.map((color, i) => (
-              <div
-                key={i}
-                className={`w-5 md:w-7 rounded-full bg-gradient-to-b ${color}`}
-                style={{ height: `${40 + (i % 3) * 12}%` }}
-              />
-            ))}
-          </div>
-
-          {/* Screen glare */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
-        </div>
-      </div>
-
-      {/* Hinge */}
-      <div className="h-1 md:h-1.5 bg-gradient-to-r from-[#a8b838] via-[#c8d84a] to-[#a8b838]" />
-
-      {/* Keyboard base */}
-      <div className="relative rounded-b-xl md:rounded-b-2xl h-3 md:h-4 bg-gradient-to-b from-[#c8d84a] to-[#a8b838] shadow-lg">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 md:w-24 h-1 md:h-1.5 bg-[#b8c840]/60 rounded-b-md" />
-      </div>
-
-      {/* Reflection */}
-      <div className="absolute -bottom-4 left-4 right-4 h-6 bg-gradient-to-b from-[#d4e157]/20 to-transparent blur-sm rounded-full" />
+    <div className="relative mx-auto w-full overflow-hidden rounded-3xl">
+      <Image
+        src="/macbook-neo.png"
+        alt="MacBook Neo in silver, pink, yellow, and blue"
+        width={1024}
+        height={661}
+        className="relative w-full h-auto rounded-3xl"
+      />
     </div>
   );
 }
@@ -846,7 +754,7 @@ function PrizeModal({ open, onClose }: { open: boolean; onClose: () => void }) {
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl border border-gold/30 bg-ocean/95 backdrop-blur-xl p-6 md:p-8 text-center shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg rounded-2xl border border-gold/30 bg-ocean/95 backdrop-blur-xl p-6 md:p-8 text-center shadow-2xl overflow-hidden"
           >
             {/* Sparkle dots */}
             {[
@@ -887,7 +795,7 @@ function PrizeModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="mb-6"
             >
-              <MacBookNeoMockup />
+              <MacBookNeoPrize />
             </motion.div>
 
             <motion.h3
@@ -1076,16 +984,8 @@ function Header() {
       transition={{ duration: 0.7, delay: 0.2 }}
       className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-8 md:px-12 py-8"
     >
-      <a href="#home" className="flex items-center gap-3 group">
-        <GTLogo size={36} className="group-hover:scale-105 transition-transform duration-300" />
-        <div className="flex flex-col">
-          <span className="text-sm font-bold tracking-[0.15em] text-white uppercase leading-tight">
-            DreamHacks
-          </span>
-          <span className="text-[9px] uppercase tracking-widest text-gold/80">
-            GT Island Adventure
-          </span>
-        </div>
+      <a href="#home" className="group">
+        <DreamHacksLogo width={88} className="group-hover:scale-105 transition-transform duration-300" />
       </a>
 
       <nav className="hidden lg:flex items-center gap-7">
@@ -1125,10 +1025,9 @@ function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex items-center justify-center gap-4 mb-6"
+          className="mb-6"
         >
-          <GTLogo size={52} />
-          <IslandBee size={44} />
+          <DreamHacksLogo width={220} className="mx-auto" />
         </motion.div>
 
         <motion.div
@@ -1143,19 +1042,10 @@ function HeroSection() {
           </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold uppercase leading-[1.05] tracking-wide text-white text-shadow-hero mb-4"
-        >
-          DreamHacks
-        </motion.h1>
-
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
           className="text-sm md:text-base text-white/80 max-w-md mx-auto leading-relaxed mb-6 font-normal"
         >
           An island-themed hackathon where innovation meets adventure. Build
@@ -1205,8 +1095,8 @@ function AboutSection() {
       <div className="max-w-4xl mx-auto">
         <SectionHeader
           label="About"
-          title="Your Boarding Pass"
-          description="Delta-style voyage ticket — set sail for DreamHacks at Georgia Tech."
+          title="Your Cruise Ticket"
+          description="Royal Caribbean-style voyage from Isla Nereva to DreamHacks at Georgia Tech."
         />
         <BoardingPass />
       </div>
@@ -1391,15 +1281,9 @@ function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div className="flex flex-col items-center gap-2 mb-6">
-            <div className="flex items-center gap-3">
-              <GTLogo size={40} />
-              <IslandBee size={36} />
-            </div>
-            <p className="text-xl font-bold text-white tracking-[0.15em] uppercase">
-              DreamHacks
-            </p>
-            <p className="text-xs text-white/40 mt-1">Georgia Tech · Late August 2026</p>
+          <div className="flex flex-col items-center mb-6">
+            <DreamHacksLogo width={150} className="mb-3" />
+            <p className="text-xs text-white/40">Georgia Tech · Late August 2026</p>
           </div>
 
           <p className="text-xs text-white/40 mb-8 tracking-wider">
