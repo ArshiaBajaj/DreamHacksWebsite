@@ -9,38 +9,59 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ocean: "#0a1a2e",
-        gold: {
-          DEFAULT: "#D4A853",
-          light: "#E8C97A",
-          dark: "#B8923F",
+        adventure: {
+          sky: "#E8F7FC",
+          ocean: "#00B4D8",
+          "ocean-deep": "#0077B6",
+          sand: "#FFF8F0",
+          sun: "#FFB703",
+          coral: "#FF6B6B",
+          palm: "#2D6A4F",
+          ink: "#1A3A4A",
+          muted: "#5C7A8A",
         },
-        turquoise: {
-          DEFAULT: "#2EC4B6",
-          deep: "#1A8A7F",
-        },
-        sand: "#F5E6C8",
+      },
+      backgroundImage: {
+        "adventure-sky": "linear-gradient(180deg, #87CEEB 0%, #E8F7FC 40%, #FFF8F0 100%)",
+        "adventure-ocean": "linear-gradient(180deg, #48CAE4 0%, #00B4D8 50%, #0077B6 100%)",
+        "adventure-sun": "linear-gradient(135deg, #FFD60A 0%, #FFB703 100%)",
+      },
+      boxShadow: {
+        adventure: "0 12px 40px rgba(0, 119, 182, 0.15)",
+        card: "0 8px 24px rgba(26, 58, 74, 0.1)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-      },
-      letterSpacing: {
-        luxury: "0.25em",
-        wide: "0.15em",
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       animation: {
-        "float-slow": "float 8s ease-in-out infinite",
-        "float-chest": "float-chest 6s ease-in-out infinite",
-        "spin-slow": "spin 20s linear infinite",
+        float: "float 4s ease-in-out infinite",
+        "float-slow": "float 6s ease-in-out infinite",
+        wave: "wave 8s ease-in-out infinite",
+        shimmer: "shimmer 3s ease-in-out infinite",
+        "pulse-soft": "pulseSoft 2s ease-in-out infinite",
+        sway: "sway 5s ease-in-out infinite",
       },
       keyframes: {
         float: {
-          "0%, 100%": { transform: "translateY(0px)" },
+          "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-12px)" },
         },
-        "float-chest": {
-          "0%, 100%": { transform: "translateY(0px) rotate(-2deg)" },
-          "50%": { transform: "translateY(-8px) rotate(2deg)" },
+        wave: {
+          "0%, 100%": { transform: "translateX(0) translateY(0)" },
+          "50%": { transform: "translateX(-8px) translateY(4px)" },
+        },
+        shimmer: {
+          "0%, 100%": { opacity: "0.6" },
+          "50%": { opacity: "1" },
+        },
+        pulseSoft: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.05)" },
+        },
+        sway: {
+          "0%, 100%": { transform: "rotate(-3deg)" },
+          "50%": { transform: "rotate(3deg)" },
         },
       },
     },
