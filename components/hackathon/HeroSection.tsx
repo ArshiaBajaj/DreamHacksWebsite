@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import { EVENT_DATE, HERO_IMAGE } from "./site-data";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { APPLICATION_FORM_URL, EVENT_DATE, HERO_IMAGE } from "./site-data";
 import AnimateIn, { useCountdown } from "./ui/AnimateIn";
-import { useVoyage } from "./voyage/VoyageContext";
 
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
@@ -27,7 +26,6 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 export default function HeroSection() {
   const countdown = useCountdown(EVENT_DATE);
-  const { openBoardingPass } = useVoyage();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -101,9 +99,18 @@ export default function HeroSection() {
 
           <AnimateIn delay={0.32}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button type="button" onClick={openBoardingPass} className="cinematic-btn-primary w-full sm:w-auto">
-                Reserve Your Berth
-              </button>
+              <a
+                href={APPLICATION_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cinematic-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 group"
+              >
+                Apply Now
+                <ArrowUpRight
+                  size={16}
+                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                />
+              </a>
               <a href="#map" className="cinematic-btn-ghost w-full sm:w-auto">
                 Explore the Island
               </a>

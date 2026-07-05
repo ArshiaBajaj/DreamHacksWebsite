@@ -13,6 +13,14 @@ import {
 /** Late August 2026 — placeholder countdown target */
 export const EVENT_DATE = new Date("2026-08-28T09:00:00-04:00");
 
+export const APPLICATION_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSefAyWm4AX22NGgAfJ-gBXIO58SpU-GVtx67RE-6cgmW6rbHg/viewform?usp=publish-editor";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/dreamhacks_/";
+
+export const LINKEDIN_URL =
+  "https://www.linkedin.com/company/dreamhacks-gt/about/?viewAsMember=true";
+
 /** The one approved site image — do not use other photos */
 export const SITE_IMAGE = "/hero.png";
 export const HERO_IMAGE = SITE_IMAGE;

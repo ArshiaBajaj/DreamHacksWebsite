@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS } from "./site-data";
-import { useVoyage } from "./voyage/VoyageContext";
+import { NAV_LINKS, APPLICATION_FORM_URL } from "./site-data";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { openBoardingPass } = useVoyage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -60,17 +58,18 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={openBoardingPass}
+          <a
+            href={APPLICATION_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`ml-3 text-xs font-bold px-5 py-2.5 rounded-full transition-all duration-300 ${
               overHero
                 ? "bg-adventure-sun text-adventure-ink hover:brightness-110 shadow-[0_4px_24px_rgba(255,183,3,0.35)]"
                 : "adventure-btn !py-2.5 !px-5"
             }`}
           >
-            Reserve Berth
-          </button>
+            Apply Now
+          </a>
         </nav>
 
         <button
@@ -97,16 +96,15 @@ export default function Navigation() {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              openBoardingPass();
-            }}
+          <a
+            href={APPLICATION_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
             className="block cinematic-btn-primary text-center mt-3 text-xs w-full"
           >
-            Reserve Berth
-          </button>
+            Apply Now
+          </a>
         </div>
       )}
     </header>
