@@ -20,14 +20,14 @@ export default function Navigation() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 pr-[72px] sm:pr-[88px] md:pr-[100px] ${
         overHero
           ? "bg-gradient-to-b from-adventure-ink/60 to-transparent backdrop-blur-[2px]"
           : "bg-white/95 backdrop-blur-xl shadow-[0_1px_0_rgba(26,58,74,0.06)]"
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2.5 group">
+        <a href="#home" className="flex items-center gap-2.5 group shrink-0">
           <Image
             src="/dreamhacks-logo.png"
             alt=""
@@ -44,12 +44,12 @@ export default function Navigation() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-0.5">
+        <nav className="hidden lg:flex items-center gap-0.5 min-w-0">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
+              className={`px-2.5 xl:px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-300 whitespace-nowrap ${
                 overHero
                   ? "text-white/75 hover:text-white hover:bg-white/10"
                   : "text-adventure-muted hover:text-adventure-ocean-deep hover:bg-adventure-ocean/5"
@@ -62,19 +62,19 @@ export default function Navigation() {
             href={APPLICATION_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`ml-3 text-xs font-bold px-5 py-2.5 rounded-full transition-all duration-300 ${
+            className={`ml-2 xl:ml-3 text-xs font-bold px-4 xl:px-5 py-2.5 rounded-full transition-all duration-300 whitespace-nowrap relative z-[1] ${
               overHero
                 ? "bg-adventure-sun text-adventure-ink hover:brightness-110 shadow-[0_4px_24px_rgba(255,183,3,0.35)]"
                 : "adventure-btn !py-2.5 !px-5"
             }`}
           >
-            Apply Now
+            Interest Form
           </a>
         </nav>
 
         <button
           type="button"
-          className={`md:hidden p-2 rounded-lg transition-colors ${
+          className={`lg:hidden p-2 rounded-lg transition-colors relative z-[1] ${
             overHero ? "text-white hover:bg-white/10" : "text-adventure-ink"
           }`}
           onClick={() => setOpen((v) => !v)}
@@ -85,7 +85,7 @@ export default function Navigation() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-adventure-ink/95 backdrop-blur-xl border-t border-white/10 px-5 py-4 space-y-1">
+        <div className="lg:hidden bg-adventure-ink/95 backdrop-blur-xl border-t border-white/10 px-5 py-4 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -103,7 +103,7 @@ export default function Navigation() {
             onClick={() => setOpen(false)}
             className="block cinematic-btn-primary text-center mt-3 text-xs w-full"
           >
-            Apply Now
+            Interest Form
           </a>
         </div>
       )}

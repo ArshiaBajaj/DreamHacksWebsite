@@ -3,6 +3,13 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import AnimateIn from "./ui/AnimateIn";
+import {
+  CONTACT_FOUNDERS,
+  CONTACT_MAILTO,
+  VENUE_ADDRESS,
+  VENUE_MAPS_URL,
+  VENUE_NAME,
+} from "./site-data";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -15,32 +22,72 @@ export default function ContactSection() {
             <h2 className="text-3xl md:text-4xl font-bold text-adventure-ink mb-8">
               Say <span className="text-adventure-ocean">Hi!</span> 👋
             </h2>
-            <div className="space-y-5">
-              {[
-                { icon: Mail, label: "Email", value: "help.dreamhacks@gmail.com", href: "mailto:help.dreamhacks@gmail.com" },
-                { icon: Phone, label: "Phone", value: "(762) 499-0497", href: "tel:+17624990497" },
-                { icon: MapPin, label: "Location", value: "Georgia Tech, Atlanta, GA", href: "#" },
-              ].map(({ icon: Icon, label, value, href }) => (
-                <a key={label} href={href} className="flex items-center gap-4 group">
-                  <div className="w-11 h-11 rounded-2xl bg-adventure-ocean/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Icon size={18} className="text-adventure-ocean-deep" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-adventure-muted">{label}</p>
-                    <p className="text-sm font-medium text-adventure-ink group-hover:text-adventure-ocean transition-colors">
-                      {value}
-                    </p>
-                  </div>
-                </a>
+
+            <div className="space-y-4 mb-6">
+              {CONTACT_FOUNDERS.map((person) => (
+                <div
+                  key={person.name}
+                  className="rounded-2xl bg-white/70 border border-adventure-ocean/10 p-4 space-y-3"
+                >
+                  <p className="text-sm font-bold text-adventure-ink">{person.name}</p>
+                  <a
+                    href={person.emailHref}
+                    className="flex items-center gap-3 group"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-adventure-ocean/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Mail size={16} className="text-adventure-ocean-deep" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-adventure-muted">
+                        Email
+                      </p>
+                      <p className="text-sm font-medium text-adventure-ink group-hover:text-adventure-ocean transition-colors break-all">
+                        {person.email}
+                      </p>
+                    </div>
+                  </a>
+                  <a href={person.phoneHref} className="flex items-center gap-3 group">
+                    <div className="w-9 h-9 rounded-xl bg-adventure-ocean/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Phone size={16} className="text-adventure-ocean-deep" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-adventure-muted">
+                        Phone
+                      </p>
+                      <p className="text-sm font-medium text-adventure-ink group-hover:text-adventure-ocean transition-colors">
+                        {person.phone}
+                      </p>
+                    </div>
+                  </a>
+                </div>
               ))}
             </div>
+
+            <a
+              href={VENUE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 group"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-adventure-ocean/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <MapPin size={18} className="text-adventure-ocean-deep" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-adventure-muted">
+                  Location
+                </p>
+                <p className="text-sm font-medium text-adventure-ink group-hover:text-adventure-ocean transition-colors">
+                  {VENUE_NAME} · {VENUE_ADDRESS}
+                </p>
+              </div>
+            </a>
           </AnimateIn>
 
           <AnimateIn delay={0.15}>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                window.location.href = `mailto:help.dreamhacks@gmail.com?subject=DreamHacks%20from%20${encodeURIComponent(form.name)}&body=${encodeURIComponent(form.message)}%0A%0A${encodeURIComponent(form.email)}`;
+                window.location.href = `${CONTACT_MAILTO}?subject=DreamHacks%20from%20${encodeURIComponent(form.name)}&body=${encodeURIComponent(form.message)}%0A%0A${encodeURIComponent(form.email)}`;
               }}
               className="adventure-card p-6 md:p-8 space-y-4"
             >

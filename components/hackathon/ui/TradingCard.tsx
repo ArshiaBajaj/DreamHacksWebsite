@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface TradingCardProps {
@@ -10,6 +11,7 @@ interface TradingCardProps {
   color: string;
   pattern?: boolean;
   expertise?: string;
+  photoSrc?: string;
 }
 
 export default function TradingCard({
@@ -20,6 +22,7 @@ export default function TradingCard({
   color,
   pattern,
   expertise,
+  photoSrc,
 }: TradingCardProps) {
   return (
     <motion.div
@@ -32,24 +35,40 @@ export default function TradingCard({
         <div
           className="relative aspect-[4/5] rounded-sm overflow-hidden mb-3 flex items-center justify-center"
           style={{
-            background: `linear-gradient(145deg, ${color}33 0%, ${color}88 50%, ${color}44 100%)`,
+            background: photoSrc
+              ? `linear-gradient(160deg, ${color}22 0%, #0f2332 55%, ${color}33 100%)`
+              : `linear-gradient(145deg, ${color}33 0%, ${color}88 50%, ${color}44 100%)`,
           }}
         >
-          {pattern && (
-            <svg className="absolute inset-0 w-full h-full opacity-20" aria-hidden>
-              <pattern id={`pat-${initials}`} width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="6" cy="6" r="2" fill={color} />
-              </pattern>
-              <rect width="100%" height="100%" fill={`url(#pat-${initials})`} />
-            </svg>
+          {photoSrc ? (
+            <div className="relative z-10 w-[88%] aspect-square rounded-full overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.35)] ring-[3px] ring-white/70 bg-[#1a1a1a]">
+              <Image
+                src={photoSrc}
+                alt={name}
+                fill
+                className="object-cover object-center scale-[1.22]"
+                sizes="(max-width: 768px) 40vw, 180px"
+              />
+            </div>
+          ) : (
+            <>
+              {pattern && (
+                <svg className="absolute inset-0 w-full h-full opacity-20" aria-hidden>
+                  <pattern id={`pat-${initials}`} width="12" height="12" patternUnits="userSpaceOnUse">
+                    <circle cx="6" cy="6" r="2" fill={color} />
+                  </pattern>
+                  <rect width="100%" height="100%" fill={`url(#pat-${initials})`} />
+                </svg>
+              )}
+              <span
+                className="relative z-10 w-20 h-20 rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg border-4 border-white/50"
+                style={{ backgroundColor: color }}
+              >
+                {initials}
+              </span>
+            </>
           )}
-          <span
-            className="relative z-10 w-20 h-20 rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg border-4 border-white/50"
-            style={{ backgroundColor: color }}
-          >
-            {initials}
-          </span>
-          <div className="absolute bottom-2 left-2 right-2 px-2 py-1 bg-white/90 rounded text-[9px] font-bold uppercase tracking-wider text-adventure-muted text-center">
+          <div className="absolute bottom-2 left-2 right-2 z-20 px-2 py-1 bg-white/90 rounded text-[9px] font-bold uppercase tracking-wider text-adventure-muted text-center backdrop-blur-sm">
             {role}
           </div>
         </div>

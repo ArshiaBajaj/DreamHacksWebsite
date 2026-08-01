@@ -65,7 +65,7 @@ export default function HeroSection() {
         <div className="cinematic-panel text-center mx-auto px-6 sm:px-10 py-10 sm:py-12">
           <AnimateIn>
             <span className="cinematic-eyebrow mb-6 inline-block">
-              High Schoolers · GT Oasis · Late Aug 2026
+              Aug 30, 2026 · Instructional Center · 9 AM–6 PM
             </span>
           </AnimateIn>
 
@@ -79,7 +79,7 @@ export default function HeroSection() {
           <AnimateIn delay={0.16}>
             <p className="text-white/90 text-base sm:text-lg max-w-lg mx-auto leading-relaxed mb-8">
               DreamHacks is a free hackathon at Georgia Tech built by high school students, for high
-              school students. Code, create, and explore — no experience needed.
+              school students across Georgia. Code, create, and explore — about 150 spots.
             </p>
           </AnimateIn>
 
@@ -105,7 +105,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="cinematic-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 group"
               >
-                Apply Now
+                Interest Form
                 <ArrowUpRight
                   size={16}
                   className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"

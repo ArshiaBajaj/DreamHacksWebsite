@@ -9,11 +9,9 @@ import AnimateIn, { StaggerChildren, StaggerItem } from "./ui/AnimateIn";
 import SectionHeading from "./ui/SectionHeading";
 
 const ARCHIPELAGO_POSITIONS = [
-  { left: "8%", top: "55%", rotate: -4 },
-  { left: "28%", top: "28%", rotate: 2 },
-  { left: "50%", top: "18%", rotate: -2 },
-  { left: "72%", top: "32%", rotate: 3 },
-  { left: "88%", top: "58%", rotate: -3 },
+  { left: "18%", top: "48%", rotate: -3 },
+  { left: "50%", top: "28%", rotate: 2 },
+  { left: "82%", top: "48%", rotate: -2 },
 ];
 
 export default function TracksSection() {
@@ -28,21 +26,20 @@ export default function TracksSection() {
                 Pick Your <span className="text-adventure-ocean italic">Island Zone</span>
               </>
             }
-            description="Five zones across the archipelago — custom track icons coming soon. Bookmark your favorites!"
+            description="Three island zones — pick your track and build something that matters. Bookmark your favorites!"
           />
         </AnimateIn>
 
-        <div className="hidden lg:block relative h-[480px] mb-8">
+        <div className="hidden lg:block relative h-[420px] mb-8">
           <svg className="absolute inset-0 w-full h-full" aria-hidden>
             <path
-              d="M 80 380 Q 200 200 400 150 Q 600 100 800 180 Q 950 240 1050 350"
+              d="M 120 280 Q 400 120 680 160 Q 900 200 980 280"
               fill="none"
               stroke="rgba(0,180,216,0.25)"
               strokeWidth="3"
               strokeDasharray="8 6"
             />
           </svg>
-
           {TRACK_ZONES.map((track, i) => {
             const pos = ARCHIPELAGO_POSITIONS[i];
             return (
@@ -65,7 +62,7 @@ export default function TracksSection() {
           })}
         </div>
 
-        <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:hidden">
+        <StaggerChildren className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:hidden">
           {TRACK_ZONES.map((track) => (
             <StaggerItem key={track.title}>
               <TrackCard track={track} />

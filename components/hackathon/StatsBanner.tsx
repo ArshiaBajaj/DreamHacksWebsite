@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const STATS = [
-  { value: 48, suffix: "hr", label: "Expedition" },
+  { value: 9, suffix: "hr", label: "Day Voyage" },
   { value: 100, suffix: "%", label: "Free" },
-  { value: 5, suffix: "", label: "Island Zones" },
-  { value: 500, suffix: "+", label: "HS Hackers" },
-  { value: 25, suffix: "+", label: "Schools" },
-  { value: 10, suffix: "k+", label: "In Prizes" },
+  { value: 150, suffix: "", label: "Students" },
+  { value: 3, suffix: "", label: "Tracks" },
+  { value: 1, suffix: "k", label: "In Prizes" },
+  { value: 100, suffix: "%", label: "GA Schools" },
 ] as const;
 
 function AnimatedStat({ value, suffix, label }: (typeof STATS)[number]) {

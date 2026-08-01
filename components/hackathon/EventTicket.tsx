@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Plane, QrCode } from "lucide-react";
-import { EVENT_DATE } from "./site-data";
+import { Plane } from "lucide-react";
+import { EVENT_DATE, VENUE_SHORT } from "./site-data";
 import { useVoyage } from "./voyage/VoyageContext";
 import AnimateIn from "./ui/AnimateIn";
 
@@ -66,7 +66,7 @@ export default function EventTicket() {
                         />
                       </div>
                       <p className="text-[9px] font-bold uppercase tracking-wider text-adventure-muted mt-3">
-                        48 hr voyage
+                        Day voyage
                       </p>
                     </div>
 
@@ -75,9 +75,9 @@ export default function EventTicket() {
                         To
                       </p>
                       <p className="text-3xl sm:text-4xl font-serif font-bold text-adventure-ink">ATL</p>
-                      <p className="text-xs text-adventure-muted mt-0.5">GT Oasis</p>
-                      <p className="text-xs font-semibold text-adventure-ocean mt-2">Late Aug 2026</p>
-                      <p className="text-[10px] text-adventure-muted">Georgia Tech</p>
+                      <p className="text-xs text-adventure-muted mt-0.5">{VENUE_SHORT}</p>
+                      <p className="text-xs font-semibold text-adventure-ocean mt-2">{eventDate}</p>
+                      <p className="text-[10px] text-adventure-muted">6:00 PM</p>
                     </div>
                   </div>
 
@@ -116,11 +116,6 @@ export default function EventTicket() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-center gap-2 opacity-40">
-                    <QrCode size={48} strokeWidth={1} />
-                    <p className="text-[8px] font-mono text-adventure-muted">SCAN TO APPLY</p>
-                  </div>
-
                   <button
                     type="button"
                     onClick={openBoardingPass}
@@ -143,7 +138,7 @@ export default function EventTicket() {
                   ))}
                 </div>
                 <p className="text-[9px] font-mono text-adventure-muted shrink-0">
-                  SEAT TBD · PASSENGER: YOU · MLH CODE OF CONDUCT APPLIES
+                  SEAT TBD · PASSENGER: YOU · AUG 30 · INSTRUCTIONAL CENTER
                 </p>
               </div>
             </motion.div>

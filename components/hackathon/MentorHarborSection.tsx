@@ -29,7 +29,7 @@ export default function MentorHarborSection() {
           />
         </AnimateIn>
 
-        <StaggerChildren className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 mb-10">
+        <StaggerChildren className="grid grid-cols-1 gap-5 mb-10 max-w-[200px] mx-auto">
           {MENTORS.map((mentor, i) => (
             <StaggerItem key={mentor.name}>
               <button
@@ -45,6 +45,8 @@ export default function MentorHarborSection() {
                   subtitle={mentor.expertise}
                   initials={mentor.initials}
                   color="#0077B6"
+                  photoSrc={mentor.photoSrc}
+                  pattern={!mentor.photoSrc}
                 />
               </button>
             </StaggerItem>

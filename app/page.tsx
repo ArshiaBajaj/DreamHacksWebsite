@@ -1,6 +1,7 @@
 import VoyageShell from "@/components/hackathon/voyage/VoyageShell";
 import WaveDivider from "@/components/hackathon/voyage/WaveDivider";
 import Navigation from "@/components/hackathon/Navigation";
+import MlhBadge from "@/components/hackathon/MlhBadge";
 import HeroSection from "@/components/hackathon/HeroSection";
 import EventTicket from "@/components/hackathon/EventTicket";
 import StatsBanner from "@/components/hackathon/StatsBanner";
@@ -10,6 +11,7 @@ import FirstVoyageSection from "@/components/hackathon/FirstVoyageSection";
 import CrewSection from "@/components/hackathon/CrewSection";
 import TracksSection from "@/components/hackathon/TracksSection";
 import MentorHarborSection from "@/components/hackathon/MentorHarborSection";
+import JudgesSection from "@/components/hackathon/JudgesSection";
 import ExpeditionSchedule from "@/components/hackathon/ExpeditionSchedule";
 import TreasurePrizesSection from "@/components/hackathon/TreasurePrizesSection";
 import AboutSection from "@/components/hackathon/AboutSection";
@@ -27,6 +29,7 @@ export default function Home() {
     <VoyageShell>
       <div className="min-h-screen bg-[#f4f9fb]">
         <Navigation />
+        <MlhBadge />
         <main>
           <HeroSection />
           <EventTicket />
@@ -44,10 +47,11 @@ export default function Home() {
           <WaveDivider from="#ffffff" to="#E8F7FC" />
           <MentorHarborSection />
           <WaveDivider from="#E8F7FC" to="#ffffff" flip />
+          <JudgesSection />
           <ExpeditionSchedule />
-          <WaveDivider from="#ffffff" to="#E8F7FC" />
+          <WaveDivider from="#ffffff" to="#f5f5f7" />
           <TreasurePrizesSection />
-          <WaveDivider from="#E8F7FC" to="#ffffff" flip />
+          <WaveDivider from="#f5f5f7" to="#ffffff" flip />
           <AboutSection />
           <WaveDivider from="#ffffff" to="#E8F7FC" />
           <TestimonialSection />

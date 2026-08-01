@@ -1,4 +1,5 @@
 import AnimateIn from "./ui/AnimateIn";
+import { VENUE_SHORT } from "./site-data";
 
 export default function AboutSection() {
   return (
@@ -11,9 +12,9 @@ export default function AboutSection() {
             <span className="text-adventure-ocean italic">High School</span> Hackathon
           </h2>
           <p className="text-adventure-muted leading-relaxed max-w-2xl mx-auto mb-10">
-            We&apos;re a crew of high school students who teamed up with Georgia Tech to create the
-            hackathon we wished existed — fun, welcoming, and built for beginners and builders alike.
-            Late August 2026 at GT Oasis.
+            Founded by Arshia Bajaj and Sudhith Mannuru, DreamHacks is the hackathon we wished
+            existed — fun, welcoming, and built for beginners and builders alike. August 30, 2026
+            at the {VENUE_SHORT}.
           </p>
         </AnimateIn>
 

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Instagram, Linkedin, Sparkles } from "lucide-react";
-import { APPLICATION_FORM_URL, INSTAGRAM_URL, LINKEDIN_URL } from "./site-data";
+import { APPLICATION_FORM_URL, DISCORD_URL, INSTAGRAM_URL, LINKEDIN_URL, MLH_CODE_OF_CONDUCT_URL } from "./site-data";
 import { TicketIcon } from "./icons/IslandIcons";
 
 export default function RegisterSection() {
@@ -35,7 +35,7 @@ export default function RegisterSection() {
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-adventure-ocean/10 text-adventure-ocean text-[10px] font-bold uppercase tracking-[0.2em] mb-5">
                 <Sparkles size={12} />
-                Applications Open
+                Interest Form Open
               </span>
 
               <TicketIcon size={52} className="mx-auto mb-5 text-adventure-ocean animate-float" />
@@ -45,11 +45,11 @@ export default function RegisterSection() {
               </h2>
 
               <p className="text-adventure-muted text-sm md:text-base mb-2 leading-relaxed max-w-md mx-auto">
-                Ready to set sail? Fill out our application to stay in the loop on registration,
-                workshops, prizes, speakers, and everything DreamHacks.
+                Interested in DreamHacks? Fill out our interest form to stay updated on registration,
+                workshops, prizes, speakers, and event details.
               </p>
               <p className="text-adventure-muted/70 text-xs mb-8">
-                High school students · Free to attend · No experience needed
+                Georgia high schoolers · ~150 spots · Free to attend
               </p>
 
               <a
@@ -58,7 +58,7 @@ export default function RegisterSection() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-adventure-ocean to-adventure-ocean-deep text-white text-sm font-bold shadow-[0_8px_32px_rgba(0,119,182,0.35)] hover:shadow-[0_12px_40px_rgba(0,119,182,0.45)] hover:brightness-110 transition-all duration-300"
               >
-                Fill Out Application
+                Fill Out Interest Form
                 <ArrowUpRight
                   size={18}
                   className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -67,6 +67,17 @@ export default function RegisterSection() {
 
               <p className="text-[11px] text-adventure-muted/60 mt-5">
                 Takes about 3 minutes · Opens in a new tab
+              </p>
+              <p className="text-[11px] text-adventure-muted/60 mt-2">
+                Already interested?{" "}
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-adventure-ocean font-semibold hover:underline"
+                >
+                  Join our Discord
+                </a>
               </p>
             </div>
           </div>
@@ -90,16 +101,26 @@ export function SiteFooter() {
           <p className="font-serif font-bold text-lg">
             Dream<span className="text-adventure-ocean">Hacks</span>
           </p>
-          <p className="text-white/50 text-xs mt-1">GT Oasis · HS-led · Georgia Tech</p>
+          <p className="text-white/50 text-xs mt-1">
+            Aug 30, 2026 · Instructional Center · Founded by Arshia &amp; Sudhith
+          </p>
         </div>
         <div className="flex items-center gap-4">
           <a
-            href="https://mlh.io/code-of-conduct"
+            href={MLH_CODE_OF_CONDUCT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-white/50 hover:text-white"
           >
             MLH Code of Conduct
+          </a>
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-white/50 hover:text-white"
+          >
+            Discord
           </a>
           <a
             href={INSTAGRAM_URL}
@@ -120,7 +141,7 @@ export function SiteFooter() {
             <Linkedin size={18} />
           </a>
         </div>
-        <p className="text-white/40 text-xs">&copy; 2026 Dream GT</p>
+        <p className="text-white/40 text-xs">&copy; 2026 DreamHacks</p>
       </div>
     </footer>
   );

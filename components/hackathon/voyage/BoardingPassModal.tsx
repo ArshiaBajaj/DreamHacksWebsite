@@ -1,25 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plane } from "lucide-react";
+import { X, Plane, ArrowUpRight } from "lucide-react";
 import { useVoyage } from "./VoyageContext";
+import { APPLICATION_FORM_URL, DISCORD_URL, VENUE_SHORT } from "../site-data";
 
 export default function BoardingPassModal() {
   const { boardingPassOpen, closeBoardingPass } = useVoyage();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [school, setSchool] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent("DreamHacks 2026 — Reserve Your Berth");
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nSchool: ${school}\n\nPlease notify me when registration opens!`
-    );
-    window.location.href = `mailto:help.dreamhacks@gmail.com?subject=${subject}&body=${body}`;
-    closeBoardingPass();
-  };
 
   return (
     <AnimatePresence>
@@ -80,43 +67,33 @@ export default function BoardingPassModal() {
                       To
                     </p>
                     <p className="text-2xl font-bold text-adventure-ink">ATL</p>
-                    <p className="text-xs text-adventure-muted">GT Oasis</p>
+                    <p className="text-xs text-adventure-muted">{VENUE_SHORT}</p>
                   </div>
                 </div>
 
-                <p className="text-xs text-adventure-muted mb-4">
-                  Late August 2026 · High school students only · Free admission
+                <p className="text-xs text-adventure-muted mb-5">
+                  Aug 30, 2026 · 9 AM–6 PM · High school students only · Free admission
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-3">
-                  <input
-                    type="text"
-                    placeholder="Your name"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="adventure-input"
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="adventure-input"
-                  />
-                  <input
-                    type="text"
-                    placeholder="High school"
-                    required
-                    value={school}
-                    onChange={(e) => setSchool(e.target.value)}
-                    className="adventure-input"
-                  />
-                  <button type="submit" className="adventure-btn w-full">
-                    Reserve Your Berth
-                  </button>
-                </form>
+                <a
+                  href={APPLICATION_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeBoardingPass}
+                  className="adventure-btn w-full inline-flex items-center justify-center gap-2"
+                >
+                  Open Interest Form
+                  <ArrowUpRight size={16} />
+                </a>
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeBoardingPass}
+                  className="mt-3 block text-center text-xs font-semibold text-adventure-ocean hover:underline"
+                >
+                  Or join the Discord →
+                </a>
               </div>
 
               <div className="bg-white px-6 py-3 flex justify-between text-[10px] font-mono text-adventure-muted">

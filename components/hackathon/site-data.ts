@@ -2,24 +2,61 @@ import type { LucideIcon } from "lucide-react";
 import {
   Brain,
   Compass,
-  Cpu,
   Leaf,
-  Palette,
-  Shield,
   Ship,
+  ShoppingBag,
   Users,
 } from "lucide-react";
 
-/** Late August 2026 — placeholder countdown target */
-export const EVENT_DATE = new Date("2026-08-28T09:00:00-04:00");
+/** Sunday, August 30, 2026 — 9:00 AM ET */
+export const EVENT_DATE = new Date("2026-08-30T09:00:00-04:00");
+
+export const EVENT_END = "6:00 PM";
+export const EVENT_TIME_RANGE = "9:00 AM – 6:00 PM";
+
+export const VENUE_NAME = "Instructional Center";
+export const VENUE_ADDRESS = "759 Ferst Drive N.W., Atlanta, GA 30318";
+export const VENUE_SHORT = "Instructional Center · Georgia Tech";
+export const VENUE_MAPS_URL =
+  "https://maps.google.com/?q=759+Ferst+Drive+N.W.,+Atlanta,+GA+30318";
 
 export const APPLICATION_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSefAyWm4AX22NGgAfJ-gBXIO58SpU-GVtx67RE-6cgmW6rbHg/viewform?usp=publish-editor";
+  "https://docs.google.com/forms/d/e/1FAIpQLSefAyWm4AX22NGgAfJ-gBXIO58SpU-GVtx67RE-6cgmW6rbHg/viewform?usp=dialog";
+
+/** Interest form for joining the DreamHacks organizing crew */
+export const CREW_INTEREST_FORM_URL = "https://forms.gle/FGdig1xyWZ88EZin8";
+
+/** DreamHacks × ByteFight pre-hackathon online coding competition */
+export const BYTEFIGHT_REGISTRATION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf_F-zZyL09Ze6JdFujOmhy5wGlyLgZ6YQjOQW7IcN-Two7qw/viewform?usp=dialog";
+
+export const DISCORD_URL = "https://discord.gg/YBu4gmSV2";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/dreamhacks_/";
 
 export const LINKEDIN_URL =
   "https://www.linkedin.com/company/dreamhacks-gt/about/?viewAsMember=true";
+
+export const CONTACT_FOUNDERS = [
+  {
+    name: "Sudhith Mannuru",
+    email: "Sudhithmannuru@gmail.com",
+    phone: "470-446-9675",
+    phoneHref: "tel:+14704469675",
+    emailHref: "mailto:Sudhithmannuru@gmail.com",
+  },
+  {
+    name: "Arshia Bajaj",
+    email: "Arshiabajaj2022@gmail.com",
+    phone: "(205) 223-8228",
+    phoneHref: "tel:+12052238228",
+    emailHref: "mailto:Arshiabajaj2022@gmail.com",
+  },
+] as const;
+
+/** Both founders — used for contact form + sponsor inquiries */
+export const CONTACT_MAILTO =
+  "mailto:Sudhithmannuru@gmail.com,Arshiabajaj2022@gmail.com";
 
 /** The one approved site image — do not use other photos */
 export const SITE_IMAGE = "/hero.png";
@@ -33,6 +70,8 @@ export const NAV_LINKS = [
   { label: "Crew", href: "#crew" },
   { label: "Tracks", href: "#tracks" },
   { label: "Schedule", href: "#schedule" },
+  { label: "Workshops", href: "#workshops" },
+  { label: "Judges", href: "#judges" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
@@ -67,8 +106,8 @@ export interface VoyageStep {
 export const FIRST_VOYAGE_STEPS: VoyageStep[] = [
   {
     step: 1,
-    title: "Apply to Join the Crew",
-    description: "Sign up when registration opens. No experience needed — just curiosity and a laptop.",
+    title: "Express Interest",
+    description: "Fill out the interest form so we can notify you when registration opens. No experience needed.",
     icon: Ship,
   },
   {
@@ -80,7 +119,7 @@ export const FIRST_VOYAGE_STEPS: VoyageStep[] = [
   {
     step: 3,
     title: "Build & Demo",
-    description: "48 hours of hacking, workshops, and fun. Ship something cool and present to judges.",
+    description: "A full day of hacking, workshops, and fun — 9 AM to 6 PM. Ship something cool and present to judges.",
     icon: Compass,
   },
 ];
@@ -91,31 +130,68 @@ export interface CrewMember {
   school: string;
   initials: string;
   color: string;
+  photoSrc?: string;
 }
 
 export const CREW_MEMBERS: CrewMember[] = [
-  { name: "Alex Chen", role: "Co-Captain", school: "Northview HS", initials: "AC", color: "#00B4D8" },
-  { name: "Maya Patel", role: "Co-Captain", school: "Lambert HS", initials: "MP", color: "#FFB703" },
-  { name: "Jordan Kim", role: "Outreach Lead", school: "Wheeler HS", initials: "JK", color: "#2D6A4F" },
-  { name: "Sam Rivera", role: "Design Lead", school: "Duluth HS", initials: "SR", color: "#FF6B6B" },
-  { name: "Taylor Brooks", role: "GT Mentor", school: "Georgia Tech", initials: "TB", color: "#0077B6" },
-  { name: "Riley Nguyen", role: "Logistics", school: "Chamblee HS", initials: "RN", color: "#9B5DE5" },
+  {
+    name: "Arshia Bajaj",
+    role: "Founder & Organizer",
+    school: "DreamHacks @ GT",
+    initials: "AB",
+    color: "#00B4D8",
+    photoSrc: "/crew/arshia-bajaj.png",
+  },
+  {
+    name: "Sudhith Mannuru",
+    role: "Founder & Organizer",
+    school: "DreamHacks @ GT",
+    initials: "SM",
+    color: "#FFB703",
+    photoSrc: "/crew/sudhith-mannuru.png",
+  },
 ];
 
 export interface Mentor {
   name: string;
   expertise: string;
   initials: string;
+  photoSrc?: string;
 }
 
 export const MENTORS: Mentor[] = [
-  { name: "Dr. Kim", expertise: "AI & Machine Learning", initials: "DK" },
-  { name: "Chris M.", expertise: "Web Development", initials: "CM" },
-  { name: "Priya S.", expertise: "Mobile Apps", initials: "PS" },
-  { name: "Marcus T.", expertise: "Hardware & IoT", initials: "MT" },
-  { name: "Elena R.", expertise: "UI/UX Design", initials: "ER" },
-  { name: "James L.", expertise: "Cybersecurity", initials: "JL" },
+  {
+    name: "Karthik",
+    expertise: "Mentor & Judge",
+    initials: "K",
+    photoSrc: "/judges/karthik.png",
+  },
 ];
+
+export interface Judge {
+  name: string;
+  role: string;
+  initials: string;
+  photoSrc?: string;
+}
+
+export const JUDGES: Judge[] = [
+  {
+    name: "Karthik",
+    role: "Judge & Mentor",
+    initials: "K",
+    photoSrc: "/judges/karthik.png",
+  },
+  {
+    name: "Rashia Dehnia",
+    role: "Judge",
+    initials: "RD",
+    photoSrc: "/judges/rashia-dehnia.png",
+  },
+];
+
+export const JUDGE_APPLICATION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSffQpdp51aR4aNfUS77LKi6QRdyKNO8xXakwUmrMcl5dSjenw/viewform?usp=publish-editor";
 
 export interface TrackZone {
   title: string;
@@ -130,45 +206,32 @@ export interface TrackZone {
 
 export const TRACK_ZONES: TrackZone[] = [
   {
-    title: "Castaway Cove",
-    zone: "Sustainability & Impact",
-    level: "Beginner friendly",
-    description: "Build green tech and projects that help the planet.",
-    icon: Leaf,
-    color: "#2D6A4F",
-    iconSrc: BRAND_SUSTAINABILITY_IMAGE,
+    title: "Marketplace Isle",
+    zone: "Smart Sales, Marketing & E-Commerce",
+    level: "All levels",
+    description:
+      "Build tools for smarter selling — storefronts, campaigns, recommendation engines, and commerce experiences.",
+    icon: ShoppingBag,
+    color: "#E65100",
   },
   {
     title: "Oracle Lagoon",
-    zone: "AI & Data Science",
+    zone: "AI, Automation & Logic",
     level: "All levels",
-    description: "Dive into ML, chatbots, and data visualization.",
+    description:
+      "Create with AI, automate workflows, and design systems that think — chatbots, agents, and smart logic.",
     icon: Brain,
     color: "#0077B6",
   },
   {
-    title: "Reef Network",
-    zone: "Web & Security",
-    level: "Intermediate",
-    description: "Websites, apps, and keeping them safe.",
-    icon: Shield,
-    color: "#6A1B9A",
-  },
-  {
-    title: "Lighthouse Studio",
-    zone: "Creative Tech",
+    title: "Castaway Cove",
+    zone: "Inclusive Communities & Sustainability",
     level: "Beginner friendly",
-    description: "Games, art, AR/VR, and wild interactive ideas.",
-    icon: Palette,
-    color: "#E65100",
-  },
-  {
-    title: "Shipyard Bay",
-    zone: "Hardware & IoT",
-    level: "All levels",
-    description: "Robots, sensors, and things that blink and move.",
-    icon: Cpu,
-    color: "#00838F",
+    description:
+      "Build for people and the planet — accessibility, community tools, green tech, and social impact.",
+    icon: Leaf,
+    color: "#2D6A4F",
+    iconSrc: BRAND_SUSTAINABILITY_IMAGE,
   },
 ];
 
@@ -179,14 +242,19 @@ export interface ScheduleStop {
 }
 
 export const EXPEDITION_SCHEDULE: ScheduleStop[] = [
-  { time: "Sat 9 AM", title: "Check-In & Beach Camp", icon: "camp" },
-  { time: "Sat 11 AM", title: "Opening Ceremony", icon: "party" },
-  { time: "Sat 12 PM", title: "Hacking Begins!", icon: "code" },
-  { time: "Sat 2 PM", title: "Workshop Wave 1", icon: "book" },
-  { time: "Sat 7 PM", title: "Dinner & Games", icon: "food" },
-  { time: "Sun 12 PM", title: "Mentor Harbor Hours", icon: "mentor" },
-  { time: "Sun 4 PM", title: "Submissions Close", icon: "clock" },
-  { time: "Sun 6 PM", title: "Demos & Prizes", icon: "prize" },
+  { time: "9:00 – 9:30 AM", title: "Check-in & Breakfast", icon: "camp" },
+  { time: "9:30 – 9:50 AM", title: "Opening Ceremony & Sponsor Welcome", icon: "party" },
+  { time: "9:50 – 10:00 AM", title: "Team Formation / Hacking Begins", icon: "code" },
+  { time: "10:00 – 10:30 AM", title: "Workshop #1 — Women at STEM @ GT", icon: "book" },
+  { time: "10:30 – 11:45 AM", title: "Hacking", icon: "code" },
+  { time: "11:45 AM – 12:15 PM", title: "Workshop #2 — ByteFight", icon: "book" },
+  { time: "12:15 – 1:00 PM", title: "Lunch", icon: "food" },
+  { time: "1:00 – 2:00 PM", title: "Georgia Tech Campus Tour", icon: "mentor" },
+  { time: "2:00 – 2:30 PM", title: "Workshop #3 — ProjectAAL", icon: "book" },
+  { time: "2:30 – 4:45 PM", title: "Final Hacking & Mentor Sessions", icon: "mentor" },
+  { time: "4:45 – 5:15 PM", title: "Project Submission & Expo Setup", icon: "clock" },
+  { time: "5:15 – 5:45 PM", title: "Judging & Project Expo", icon: "prize" },
+  { time: "5:45 – 6:00 PM", title: "Awards Ceremony & Closing Remarks", icon: "party" },
 ];
 
 export interface ParentFAQ {
@@ -203,17 +271,17 @@ export const PARENT_FAQ: ParentFAQ[] = [
   {
     question: "What ages can attend?",
     answer:
-      "DreamHacks is designed for high school students. Participants typically range from ages 14–18.",
+      "DreamHacks is for high school students from schools across Georgia. Capacity is about 150 students.",
   },
   {
-    question: "Is overnight stay required?",
+    question: "Where and when is the event?",
     answer:
-      "Overnight hacking is optional but encouraged for the full experience. Rest areas are available on campus. Students may leave with parent permission.",
+      "Sunday, August 30, 2026 from 9:00 AM to 6:00 PM at the Instructional Center, 759 Ferst Drive N.W., Atlanta, GA 30318. It is a single-day event — no overnight stay.",
   },
   {
     question: "How do I contact organizers?",
     answer:
-      "Email help.dreamhacks@gmail.com or call (762) 499-0497. We're happy to answer any parent questions.",
+      "Reach founders Sudhith Mannuru (Sudhithmannuru@gmail.com · 470-446-9675) or Arshia Bajaj (Arshiabajaj2022@gmail.com · (205) 223-8228). We're happy to answer parent questions.",
   },
 ];
 
@@ -224,25 +292,53 @@ export const TESTIMONIALS = [
     role: "Sophomore · Alpharetta HS",
   },
   {
-    quote: "Leading this island crew taught me more than any class. We're high schoolers running a real event at Georgia Tech.",
-    author: "Maya P.",
-    role: "Organizer · Lambert HS",
+    quote: "Building DreamHacks with my co-founder has been the adventure of a lifetime — high schoolers running a real event at Georgia Tech.",
+    author: "Arshia B.",
+    role: "Founder & Organizer",
   },
   {
-    quote: "The mentors actually explained things without making me feel dumb. Best weekend of my junior year.",
+    quote: "The mentors actually explained things without making me feel dumb. Best day of my junior year.",
     author: "Dev R.",
     role: "Junior · Wheeler HS",
   },
 ];
 
+export const MLH_BADGE_SRC = "/sponsors/mlh-2026-badge.png";
+export const MLH_CODE_OF_CONDUCT_URL = "https://mlh.io/code-of-conduct";
+
 export const SPONSORS = [
-  { name: "Georgia Tech", abbr: "GT" },
-  { name: "MLH", abbr: "MLH" },
-  { name: "GitHub", abbr: "GH" },
-  { name: "Figma", abbr: "Fg" },
-  { name: "AWS", abbr: "AWS" },
-  { name: "Discord", abbr: "Dc" },
+  { name: "MLH", abbr: "MLH", note: "Official 2026", logoSrc: MLH_BADGE_SRC },
+  { name: "GitHub", abbr: "GH", note: "Partner" },
+  { name: "HackCulture", abbr: "HC", note: "Bengaluru" },
+  { name: "ByteFight", abbr: "BF", note: "Partner" },
+  { name: "Women at STEM @ GT", abbr: "WS", note: "Partner" },
+  { name: "ElevateGen", abbr: "EG", note: "Sponsor" },
+  { name: "ProjectAAL", abbr: "PA", note: "Workshop" },
 ] as const;
+
+export interface WorkshopHost {
+  name: string;
+  role: string;
+  description: string;
+}
+
+export const WORKSHOP_HOSTS: WorkshopHost[] = [
+  {
+    name: "Women at STEM @ GT",
+    role: "Workshop #1 · 10:00 – 10:30 AM",
+    description: "Hands-on session led by Women at STEM @ Georgia Tech during the hackathon day.",
+  },
+  {
+    name: "ByteFight",
+    role: "Workshop #2 · 11:45 AM – 12:15 PM",
+    description: "Coding competition partners hosting a workshop — plus a national online pre-hackathon event the week before.",
+  },
+  {
+    name: "ProjectAAL",
+    role: "Workshop #3 · 2:00 – 2:30 PM",
+    description: "ProjectAAL joins DreamHacks to run a workshop for builders of all experience levels.",
+  },
+];
 
 export interface FAQItem {
   question: string;
@@ -253,11 +349,17 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What is DreamHacks?",
     answer:
-      "DreamHacks (GT Oasis) is a high school hackathon at Georgia Tech, organized by high school students for high school students. Build projects, learn new skills, and compete for prizes — no experience required.",
+      "DreamHacks is a free high school hackathon at Georgia Tech, founded and organized by Arshia Bajaj and Sudhith Mannuru. Build projects, learn new skills, and compete for prizes — no experience required.",
+  },
+  {
+    question: "When and where is it?",
+    answer:
+      "Sunday, August 30, 2026 from 9:00 AM to 6:00 PM at the Instructional Center, 759 Ferst Drive N.W., Atlanta, GA 30318.",
   },
   {
     question: "Who can apply?",
-    answer: "Current high school students from any school. Whether you're a beginner or already code for fun, you belong here.",
+    answer:
+      "Current high school students from schools across Georgia. Capacity is limited to about 150 students — fill out the interest form early.",
   },
   {
     question: "How much does it cost?",
@@ -269,10 +371,16 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: "What should I bring?",
-    answer: "Laptop, charger, and enthusiasm. Optional: sleeping bag if staying overnight, toiletries, and any hardware you want to hack with.",
+    answer: "Laptop, charger, and enthusiasm. Optional: any hardware you want to hack with. It's a day event — no overnight gear needed.",
+  },
+  {
+    question: "What is the ByteFight pre-hackathon?",
+    answer:
+      "DreamHacks × ByteFight is a free national online coding competition during the week of August 22–29, 2026. Anyone 13+ can join. It is separate from the in-person hackathon — you can do either or both. Winners are recognized at DreamHacks.",
   },
   {
     question: "What can I win?",
-    answer: "MacBook Neos for grand prize winners, plus track prizes, sponsor challenges, and tons of swag.",
+    answer:
+      "Grand prize winners can take home an Apple MacBook Neo, plus about $1,000 in prizes across tracks and challenges, and sponsor swag for participants.",
   },
 ];

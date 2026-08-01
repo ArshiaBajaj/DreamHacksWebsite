@@ -41,13 +41,13 @@ export default function BrandMomentSection() {
                   <span className="text-adventure-ocean italic">Island</span>
                 </>
               }
-              description="DreamHacks isn't just code in a classroom — it's solar-powered pavilions, ocean tech, and green innovation under palm trees at GT Oasis. Build projects that matter for the planet."
+              description="DreamHacks isn't just code in a classroom — it's solar-powered pavilions, ocean tech, and green innovation under palm trees at Georgia Tech. Build projects that matter for the planet."
             />
             <ul className="space-y-3 mb-8">
               {[
                 "Reduce, Reuse, Recode — sustainability is a core island zone",
-                "48 hours of building with mentors from Georgia Tech",
-                "Free for all high school students across Atlanta",
+                "A full day of building with mentors from Georgia Tech",
+                "Free for high school students from across Georgia",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-adventure-muted leading-relaxed">
                   <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-adventure-ocean shrink-0" />

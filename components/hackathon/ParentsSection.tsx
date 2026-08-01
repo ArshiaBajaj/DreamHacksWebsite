@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Heart, Anchor } from "lucide-react";
-import { PARENT_FAQ } from "./site-data";
+import { PARENT_FAQ, CONTACT_FOUNDERS } from "./site-data";
 import AnimateIn from "./ui/AnimateIn";
 import SectionHeading from "./ui/SectionHeading";
 
@@ -15,13 +15,26 @@ export default function ParentsSection() {
       <div className="relative max-w-4xl mx-auto px-5 sm:px-8">
         <AnimateIn>
           <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
-            <div className="adventure-card p-6 text-center shrink-0 w-full md:w-56">
+            <div className="adventure-card p-6 text-center shrink-0 w-full md:w-64">
               <Anchor className="mx-auto text-adventure-ocean mb-3" size={36} />
               <p className="text-xs font-bold uppercase tracking-wider text-adventure-muted">
                 Harbor Master&apos;s Office
               </p>
               <p className="font-bold text-adventure-ink mt-1">Open Daily</p>
-              <p className="text-xs text-adventure-muted mt-1">help.dreamhacks@gmail.com</p>
+              <div className="mt-3 space-y-2 text-left">
+                {CONTACT_FOUNDERS.map((person) => (
+                  <div key={person.name} className="text-[11px] text-adventure-muted leading-snug">
+                    <p className="font-semibold text-adventure-ink">{person.name.split(" ")[0]}</p>
+                    <a href={person.emailHref} className="hover:text-adventure-ocean break-all">
+                      {person.email}
+                    </a>
+                    <br />
+                    <a href={person.phoneHref} className="hover:text-adventure-ocean">
+                      {person.phone}
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
             <SectionHeading
               label="Parent Corner"
