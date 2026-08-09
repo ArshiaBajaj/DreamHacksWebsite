@@ -27,7 +27,7 @@ import SunsetSection from "@/components/hackathon/SunsetSection";
 export default function Home() {
   return (
     <VoyageShell>
-      <div className="min-h-screen bg-[#f4f9fb]">
+      <div className="min-h-screen bg-[#eaf6fb]">
         <Navigation />
         <MlhBadge />
         <main>

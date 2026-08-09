@@ -16,31 +16,23 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const overHero = !scrolled;
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 pr-[72px] sm:pr-[88px] md:pr-[100px] ${
-        overHero
-          ? "bg-gradient-to-b from-adventure-ink/60 to-transparent backdrop-blur-[2px]"
-          : "bg-white/95 backdrop-blur-xl shadow-[0_1px_0_rgba(26,58,74,0.06)]"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2.5 group shrink-0">
+    <header className="fixed top-0 left-0 right-0 z-50 pt-4 px-3 sm:px-5 pr-[72px] sm:pr-[88px] md:pr-[100px]">
+      <div
+        className={`nav-pill max-w-5xl mx-auto h-14 sm:h-16 px-3 sm:px-5 flex items-center justify-between transition-all duration-500 ${
+          scrolled ? "shadow-[0_12px_40px_rgba(0,90,140,0.16)]" : ""
+        }`}
+      >
+        <a href="#home" className="flex items-center gap-2.5 group shrink-0 pl-1">
           <Image
             src="/dreamhacks-logo.png"
             alt=""
             width={32}
             height={32}
-            className="rounded-lg ring-1 ring-white/20 group-hover:ring-white/40 transition-all"
+            className="rounded-xl ring-1 ring-adventure-ocean/10"
           />
-          <span
-            className={`font-bold tracking-tight transition-colors ${
-              overHero ? "text-white" : "text-adventure-ink"
-            }`}
-          >
-            Dream<span className={overHero ? "text-adventure-sun" : "text-adventure-ocean"}>Hacks</span>
+          <span className="font-extrabold tracking-tight text-adventure-ink">
+            Dream<span className="text-adventure-ocean">Hacks</span>
           </span>
         </a>
 
@@ -49,11 +41,7 @@ export default function Navigation() {
             <a
               key={link.href}
               href={link.href}
-              className={`px-2.5 xl:px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-300 whitespace-nowrap ${
-                overHero
-                  ? "text-white/75 hover:text-white hover:bg-white/10"
-                  : "text-adventure-muted hover:text-adventure-ocean-deep hover:bg-adventure-ocean/5"
-              }`}
+              className="px-2.5 xl:px-3.5 py-2 text-sm font-bold rounded-full text-adventure-muted hover:text-adventure-ocean-deep hover:bg-adventure-sky transition-all duration-300 whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -62,21 +50,15 @@ export default function Navigation() {
             href={APPLICATION_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`ml-2 xl:ml-3 text-xs font-bold px-4 xl:px-5 py-2.5 rounded-full transition-all duration-300 whitespace-nowrap relative z-[1] ${
-              overHero
-                ? "bg-adventure-sun text-adventure-ink hover:brightness-110 shadow-[0_4px_24px_rgba(255,183,3,0.35)]"
-                : "adventure-btn !py-2.5 !px-5"
-            }`}
+            className="ml-2 xl:ml-3 text-xs font-extrabold px-5 py-2.5 rounded-full adventure-btn !py-2.5 !px-5 whitespace-nowrap"
           >
-            Interest Form
+            Register
           </a>
         </nav>
 
         <button
           type="button"
-          className={`lg:hidden p-2 rounded-lg transition-colors relative z-[1] ${
-            overHero ? "text-white hover:bg-white/10" : "text-adventure-ink"
-          }`}
+          className="lg:hidden p-2 rounded-full text-adventure-ink hover:bg-adventure-sky transition-colors"
           onClick={() => setOpen((v) => !v)}
           aria-label="Menu"
         >
@@ -85,13 +67,13 @@ export default function Navigation() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-adventure-ink/95 backdrop-blur-xl border-t border-white/10 px-5 py-4 space-y-1">
+        <div className="lg:hidden mt-2 max-w-5xl mx-auto nav-pill px-5 py-4 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block py-3 text-sm font-medium text-white/90"
+              className="block py-3 text-sm font-bold text-adventure-ink"
             >
               {link.label}
             </a>
@@ -103,7 +85,7 @@ export default function Navigation() {
             onClick={() => setOpen(false)}
             className="block cinematic-btn-primary text-center mt-3 text-xs w-full"
           >
-            Interest Form
+            Register
           </a>
         </div>
       )}

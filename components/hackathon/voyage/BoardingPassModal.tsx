@@ -82,7 +82,7 @@ export default function BoardingPassModal() {
                   onClick={closeBoardingPass}
                   className="adventure-btn w-full inline-flex items-center justify-center gap-2"
                 >
-                  Open Interest Form
+                  Register on MLH
                   <ArrowUpRight size={16} />
                 </a>
                 <a

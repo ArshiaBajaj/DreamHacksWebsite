@@ -24,7 +24,7 @@ export default function SectionHeading({
       <span className={`cinematic-section-label ${light ? "!text-white/70" : ""}`}>{label}</span>
       <div className={`cinematic-divider ${align === "center" ? "mx-auto" : ""}`} />
       <h2
-        className={`font-serif font-bold text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.12] mb-4 tracking-tight ${textClass}`}
+        className={`font-extrabold text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.08] mb-4 tracking-tight ${textClass}`}
       >
         {title}
       </h2>

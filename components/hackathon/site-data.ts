@@ -21,7 +21,7 @@ export const VENUE_MAPS_URL =
   "https://maps.google.com/?q=759+Ferst+Drive+N.W.,+Atlanta,+GA+30318";
 
 export const APPLICATION_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSefAyWm4AX22NGgAfJ-gBXIO58SpU-GVtx67RE-6cgmW6rbHg/viewform?usp=dialog";
+  "https://events.mlh.com/events/14559-dreamhacks-georgia-institute-of-technology";
 
 /** Interest form for joining the DreamHacks organizing crew */
 export const CREW_INTEREST_FORM_URL = "https://forms.gle/FGdig1xyWZ88EZin8";
@@ -106,8 +106,8 @@ export interface VoyageStep {
 export const FIRST_VOYAGE_STEPS: VoyageStep[] = [
   {
     step: 1,
-    title: "Express Interest",
-    description: "Fill out the interest form so we can notify you when registration opens. No experience needed.",
+    title: "Register",
+    description: "Register on MLH — no experience needed. Spots are limited, so grab yours early.",
     icon: Ship,
   },
   {
@@ -239,22 +239,20 @@ export interface ScheduleStop {
   time: string;
   title: string;
   icon: string;
+  phase?: "kickoff" | "build" | "fuel" | "finale";
 }
 
 export const EXPEDITION_SCHEDULE: ScheduleStop[] = [
-  { time: "9:00 – 9:30 AM", title: "Check-in & Breakfast", icon: "camp" },
-  { time: "9:30 – 9:50 AM", title: "Opening Ceremony & Sponsor Welcome", icon: "party" },
-  { time: "9:50 – 10:00 AM", title: "Team Formation / Hacking Begins", icon: "code" },
-  { time: "10:00 – 10:30 AM", title: "Workshop #1 — Women at STEM @ GT", icon: "book" },
-  { time: "10:30 – 11:45 AM", title: "Hacking", icon: "code" },
-  { time: "11:45 AM – 12:15 PM", title: "Workshop #2 — ByteFight", icon: "book" },
-  { time: "12:15 – 1:00 PM", title: "Lunch", icon: "food" },
-  { time: "1:00 – 2:00 PM", title: "Georgia Tech Campus Tour", icon: "mentor" },
-  { time: "2:00 – 2:30 PM", title: "Workshop #3 — ProjectAAL", icon: "book" },
-  { time: "2:30 – 4:45 PM", title: "Final Hacking & Mentor Sessions", icon: "mentor" },
-  { time: "4:45 – 5:15 PM", title: "Project Submission & Expo Setup", icon: "clock" },
-  { time: "5:15 – 5:45 PM", title: "Judging & Project Expo", icon: "prize" },
-  { time: "5:45 – 6:00 PM", title: "Awards Ceremony & Closing Remarks", icon: "party" },
+  { time: "9:00 – 9:30 AM", title: "Opening Ceremony & Kickoff", icon: "party", phase: "kickoff" },
+  { time: "9:30 – 10:00 AM", title: "Team Formation & Mixer", icon: "camp", phase: "kickoff" },
+  { time: "10:00 – 11:00 AM", title: "Hacking & Workshop 1", icon: "book", phase: "build" },
+  { time: "11:00 AM – 12:00 PM", title: "Hacking & Workshop 2", icon: "book", phase: "build" },
+  { time: "12:00 – 12:45 PM", title: "Lunch & Sponsor Expo", icon: "food", phase: "fuel" },
+  { time: "12:45 – 1:45 PM", title: "Hacking & Workshop 3", icon: "code", phase: "build" },
+  { time: "1:45 – 2:45 PM", title: "Hacking & Workshop 4", icon: "code", phase: "build" },
+  { time: "2:45 – 4:45 PM", title: "Main Hacking Phase & Final Polish", icon: "mentor", phase: "build" },
+  { time: "4:45 – 5:45 PM", title: "In-Person Judging & Pitch Slots", icon: "prize", phase: "finale" },
+  { time: "5:45 – 6:00 PM", title: "Closing Ceremony & Awards", icon: "party", phase: "finale" },
 ];
 
 export interface ParentFAQ {
@@ -306,15 +304,33 @@ export const TESTIMONIALS = [
 export const MLH_BADGE_SRC = "/sponsors/mlh-2026-badge.png";
 export const MLH_CODE_OF_CONDUCT_URL = "https://mlh.io/code-of-conduct";
 
-export const SPONSORS = [
-  { name: "MLH", abbr: "MLH", note: "Official 2026", logoSrc: MLH_BADGE_SRC },
-  { name: "GitHub", abbr: "GH", note: "Partner" },
-  { name: "HackCulture", abbr: "HC", note: "Bengaluru" },
-  { name: "ByteFight", abbr: "BF", note: "Partner" },
-  { name: "Women at STEM @ GT", abbr: "WS", note: "Partner" },
-  { name: "ElevateGen", abbr: "EG", note: "Sponsor" },
-  { name: "ProjectAAL", abbr: "PA", note: "Workshop" },
-] as const;
+export type SponsorTier = "featured" | "partner";
+
+export interface Sponsor {
+  name: string;
+  abbr: string;
+  note?: string;
+  logoSrc?: string;
+  logoKey?: "aws" | "infosys" | "emergent";
+  tier?: SponsorTier;
+}
+
+export const FEATURED_SPONSORS: Sponsor[] = [
+  { name: "AWS", abbr: "AWS", note: "Cloud Sponsor", logoKey: "aws", tier: "featured" },
+  { name: "Infosys", abbr: "INF", note: "Title Partner", logoKey: "infosys", tier: "featured" },
+  { name: "Emergent", abbr: "EMG", note: "Innovation Sponsor", logoKey: "emergent", tier: "featured" },
+];
+
+export const SPONSORS: Sponsor[] = [
+  ...FEATURED_SPONSORS,
+  { name: "MLH", abbr: "MLH", note: "Official 2026", logoSrc: MLH_BADGE_SRC, tier: "partner" },
+  { name: "GitHub", abbr: "GH", note: "Partner", tier: "partner" },
+  { name: "HackCulture", abbr: "HC", note: "Bengaluru", tier: "partner" },
+  { name: "ByteFight", abbr: "BF", note: "Partner", tier: "partner" },
+  { name: "Women at STEM @ GT", abbr: "WS", note: "Partner", tier: "partner" },
+  { name: "ElevateGen", abbr: "EG", note: "Sponsor", tier: "partner" },
+  { name: "ProjectAAL", abbr: "PA", note: "Workshop", tier: "partner" },
+];
 
 export interface WorkshopHost {
   name: string;
@@ -325,18 +341,23 @@ export interface WorkshopHost {
 export const WORKSHOP_HOSTS: WorkshopHost[] = [
   {
     name: "Women at STEM @ GT",
-    role: "Workshop #1 · 10:00 – 10:30 AM",
-    description: "Hands-on session led by Women at STEM @ Georgia Tech during the hackathon day.",
+    role: "Workshop 1 · 10:00 – 11:00 AM",
+    description: "Hands-on session led by Women at STEM @ Georgia Tech during the morning build window.",
   },
   {
     name: "ByteFight",
-    role: "Workshop #2 · 11:45 AM – 12:15 PM",
-    description: "Coding competition partners hosting a workshop — plus a national online pre-hackathon event the week before.",
+    role: "Workshop 2 · 11:00 AM – 12:00 PM",
+    description: "Coding competition partners hosting a workshop — plus a national online pre-hackathon the week before.",
   },
   {
     name: "ProjectAAL",
-    role: "Workshop #3 · 2:00 – 2:30 PM",
+    role: "Workshop 3 · 12:45 – 1:45 PM",
     description: "ProjectAAL joins DreamHacks to run a workshop for builders of all experience levels.",
+  },
+  {
+    name: "Sponsor Workshop",
+    role: "Workshop 4 · 1:45 – 2:45 PM",
+    description: "Final afternoon workshop before the main hacking phase — host announced closer to the event.",
   },
 ];
 
@@ -359,7 +380,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Who can apply?",
     answer:
-      "Current high school students from schools across Georgia. Capacity is limited to about 150 students — fill out the interest form early.",
+      "Current high school students from schools across Georgia. Capacity is limited to about 150 students — register early on MLH.",
   },
   {
     question: "How much does it cost?",
@@ -381,6 +402,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What can I win?",
     answer:
-      "Grand prize winners can take home an Apple MacBook Neo, plus about $1,000 in prizes across tracks and challenges, and sponsor swag for participants.",
+      "Grand prize winners can take home Apple AirPods (4th gen), plus about $1,000 in prizes across tracks and challenges, and sponsor swag for participants.",
   },
 ];

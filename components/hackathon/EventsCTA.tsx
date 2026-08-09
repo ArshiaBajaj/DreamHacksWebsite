@@ -17,11 +17,11 @@ export default function EventsCTA() {
                 Learn from <span className="text-adventure-ocean italic">Partners</span>
               </>
             }
-            description="Three partner workshops on hackathon day — plus a free online coding competition the week before."
+            description="Four workshop blocks on hackathon day — plus a free online coding competition the week before."
           />
         </AnimateIn>
 
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+        <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
           {WORKSHOP_HOSTS.map((host) => (
             <StaggerItem key={host.name}>
               <article className="adventure-card h-full p-6 flex flex-col">
